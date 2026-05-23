@@ -1,9 +1,9 @@
-const express = require("express");
-const router = express.Router();
-
-const mysql = require("mysql2");
 const dotenv = require("dotenv");
 dotenv.config();
+
+const express = require("express");
+const router = express.Router();
+const mysql = require("mysql2");
 
 // MySQL Connection here so this file is independent
 const mysqlConnection = mysql.createConnection({
@@ -17,7 +17,7 @@ const mysqlConnection = mysql.createConnection({
 router.get('/add', (req, res) => {
     let sql = `
     INSERT INTO students(name, age, course)
-    VALUES ('vikash', 21, 'BTech'), ('kiran', 22, 'BE'), ('Anoj', 23, 'MSC')
+    VALUES ('Dharshini', 21, 'BTech'), ('Priya', 22, 'BE'), ('Sneha', 23, 'MSC'), ('Ramya', 20, 'BSC')
     `;
     mysqlConnection.query(sql, (err, result) => {
         if (err) {
@@ -43,7 +43,7 @@ router.get("/read", (req, res) => {
 
 // UPDATE
 router.get("/update", (req, res) => {
-    let sql = "UPDATE students SET course='M.Tech' WHERE id=1";
+    let sql = "UPDATE students SET course='MCA' WHERE id=2";
     mysqlConnection.query(sql, (err, result) => {
         if(err){
             res.send("Update Error");
@@ -56,7 +56,7 @@ router.get("/update", (req, res) => {
 
 // DELETE
 router.get("/delete", (req, res) => {
-    let sql = "DELETE FROM students WHERE id=1";
+    let sql = "DELETE FROM students WHERE id=3";
     mysqlConnection.query(sql, (err, result) => {
         if(err){
             res.send("Delete Error");

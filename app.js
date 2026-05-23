@@ -33,7 +33,8 @@ mongoose.connect(process.env.MONGO_URI)
     console.log("MongoDB Connection Error");
 });
 
-app.use(require("./mysqlcrud"));
+const mysqlcrud = require("./mysqlcrud");
+app.use("/", mysqlcrud);
 
 app.listen(process.env.PORT, () => {
     console.log(`Server Running on port ${process.env.PORT}`);
